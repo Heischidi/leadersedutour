@@ -63,6 +63,103 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  const prefersReducedMotion = Boolean(
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
+  // ===== ENTRANCE HOLIDAY BELL -> UNWRAPPING GIFT BOX -> CARD =====
+  const giftOverlay = document.getElementById('xmasGiftOverlay');
+  const giftBox = document.getElementById('xmasGiftBox');
+  const overlayCloseBtn = document.getElementById('xmasOverlayClose');
+  const overlayContinueBtn = document.getElementById('xmasOverlayContinue');
+  const replayBtn = document.getElementById('xmasReplayBtn');
+
+  let stageTimers = [];
+
+  const clearStageTimers = () => {
+    while (stageTimers.length) {
+      clearTimeout(stageTimers.pop());
+    }
+  };
+
+  const setGiftStage = (stage) => {
+    if (giftOverlay) {
+      giftOverlay.setAttribute('data-stage', stage);
+    }
+  };
+
+  const closeGiftOverlay = () => {
+    clearStageTimers();
+    if (!giftOverlay) return;
+    giftOverlay.classList.remove('is-open');
+    giftOverlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  const triggerUnwrapToCard = () => {
+    if (!giftOverlay) return;
+    clearStageTimers();
+    setGiftStage('unwrap');
+    stageTimers.push(setTimeout(() => {
+      setGiftStage('card');
+    }, 800));
+  };
+
+  const playGiftSequence = () => {
+    if (!giftOverlay) return;
+    clearStageTimers();
+    giftOverlay.classList.add('is-open');
+    giftOverlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    if (prefersReducedMotion) {
+      setGiftStage('card');
+      return;
+    }
+
+    setGiftStage('bell');
+    stageTimers.push(setTimeout(() => setGiftStage('box'), 1500));
+    stageTimers.push(setTimeout(() => setGiftStage('unwrap'), 2350));
+    stageTimers.push(setTimeout(() => setGiftStage('card'), 3150));
+  };
+
+  if (giftOverlay) {
+    if (giftBox) {
+      giftBox.addEventListener('click', () => {
+        if (giftOverlay.getAttribute('data-stage') === 'box') {
+          triggerUnwrapToCard();
+        }
+      });
+      giftBox.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && giftOverlay.getAttribute('data-stage') === 'box') {
+          e.preventDefault();
+          triggerUnwrapToCard();
+        }
+      });
+    }
+
+    if (overlayCloseBtn) overlayCloseBtn.addEventListener('click', closeGiftOverlay);
+    if (overlayContinueBtn) overlayContinueBtn.addEventListener('click', closeGiftOverlay);
+
+    giftOverlay.addEventListener('click', (e) => {
+      if (e.target === giftOverlay) {
+        closeGiftOverlay();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && giftOverlay.classList.contains('is-open')) {
+        closeGiftOverlay();
+      }
+    });
+
+    if (replayBtn) {
+      replayBtn.addEventListener('click', playGiftSequence);
+    }
+
+    playGiftSequence();
+  }
+
   // ===== AMBIENT SNOWFALL CANVAS =====
   const canvas = document.getElementById('christmasSnowCanvas');
   const snowToggleBtn = document.getElementById('snowToggleBtn');
@@ -73,10 +170,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-
-  const prefersReducedMotion = Boolean(
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
 
   let snowEnabled = !prefersReducedMotion;
   try {

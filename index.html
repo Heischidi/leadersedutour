@@ -23,11 +23,91 @@
         </svg>
       </span>
       <span class="xmas-banner-text">
-        <strong>Merry Christmas &amp; Season's Greetings</strong> from Leadersedutour<span class="xmas-banner-extra"> — Wishing you a joyful holiday and a successful study abroad year ahead!</span>
+        <strong>Merry Christmas &amp; Happy Holidays</strong> from Leadersedutour<span class="xmas-banner-extra"> — Our offices are closed for the holiday break. Leave a message and we'll respond when we resume!</span>
       </span>
-      <a href="#contact" class="xmas-banner-cta">Book Holiday Consultation &rarr;</a>
+      <button type="button" class="xmas-banner-replay" id="xmasReplayBtn" aria-label="Replay holiday greeting">&#128276; Holiday Card</button>
     </div>
     <button type="button" class="xmas-banner-close" id="xmasBannerClose" aria-label="Dismiss holiday banner">&times;</button>
+  </div>
+
+  <!-- Holiday Bell -> Unwrapping Gift Box Entrance Overlay -->
+  <div class="xmas-gift-overlay christmas-only" id="xmasGiftOverlay" role="dialog" aria-modal="true" aria-labelledby="xmasGiftHeading" aria-hidden="true" data-stage="bell">
+    <div class="xmas-gift-dialog">
+      <button type="button" class="xmas-overlay-close" id="xmasOverlayClose" aria-label="Close holiday greeting">&times;</button>
+
+      <!-- Stage 1: Ringing Christmas Bell -->
+      <div class="xmas-bell-stage" id="xmasBellStage">
+        <div class="xmas-bell-wrap" aria-hidden="true">
+          <span class="xmas-chime-ring"></span>
+          <span class="xmas-chime-ring xmas-chime-ring-2"></span>
+          <svg class="xmas-bell-svg" width="112" height="112" viewBox="0 0 120 120" fill="none">
+            <defs>
+              <linearGradient id="xmasBellGold" x1="25" y1="18" x2="95" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF3B0"/>
+                <stop offset="35%" stop-color="#FFD166"/>
+                <stop offset="75%" stop-color="#F5A623"/>
+                <stop offset="100%" stop-color="#B4690E"/>
+              </linearGradient>
+              <linearGradient id="xmasBellRed" x1="40" y1="12" x2="80" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#EF4444"/>
+                <stop offset="100%" stop-color="#8C1626"/>
+              </linearGradient>
+            </defs>
+            <!-- Hanging ring & clapper -->
+            <circle cx="60" cy="18" r="6" stroke="#FFD166" stroke-width="3.5"/>
+            <circle cx="60" cy="98" r="8" fill="#B4690E" stroke="#FFD166" stroke-width="1.5"/>
+            <!-- Bell dome -->
+            <path d="M60 24C42 24 31 38 30 57L26 78C25 83 21 86 18 88C16 89.5 17 93 20 93H100C103 93 104 89.5 102 88C99 86 95 83 94 78L90 57C89 38 78 24 60 24Z" fill="url(#xmasBellGold)" stroke="#FFF3B0" stroke-width="1.5"/>
+            <path d="M44 38C40 46 39 58 37 74" stroke="rgba(255,255,255,0.55)" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Holly leaves & crimson ribbon bow -->
+            <path d="M46 27C38 22 33 14 40 12C46 10 54 19 56 25Z" fill="#10B981" stroke="#065F46" stroke-width="1.2"/>
+            <path d="M74 27C82 22 87 14 80 12C74 10 66 19 64 25Z" fill="#10B981" stroke="#065F46" stroke-width="1.2"/>
+            <path d="M60 26L45 19C41 17 40 24 44 27L60 30L76 27C80 24 79 17 75 19L60 26Z" fill="url(#xmasBellRed)"/>
+            <circle cx="60" cy="27" r="4.5" fill="#C81E35" stroke="#FFD166" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <p class="xmas-stage-caption">Season's Greetings from Leadersedutour...</p>
+      </div>
+
+      <!-- Stage 2: Unwrapping Gift Box -->
+      <div class="xmas-box-stage" id="xmasBoxStage">
+        <div class="xmas-gift-box" id="xmasGiftBox" role="button" tabindex="0" aria-label="Unwrap Christmas gift">
+          <div class="xmas-gift-sparkles" aria-hidden="true">
+            <span class="xmas-sparkle">&#10022;</span>
+            <span class="xmas-sparkle">&#10052;</span>
+            <span class="xmas-sparkle">&#10022;</span>
+            <span class="xmas-sparkle">&#10052;</span>
+            <span class="xmas-sparkle">&#10022;</span>
+            <span class="xmas-sparkle">&#10052;</span>
+            <span class="xmas-sparkle">&#10022;</span>
+            <span class="xmas-sparkle">&#10052;</span>
+          </div>
+          <div class="xmas-gift-lid">
+            <div class="xmas-gift-bow" aria-hidden="true">
+              <span class="xmas-bow-loop xmas-bow-left"></span>
+              <span class="xmas-bow-loop xmas-bow-right"></span>
+              <span class="xmas-bow-knot"></span>
+            </div>
+          </div>
+          <div class="xmas-gift-body"></div>
+        </div>
+        <p class="xmas-stage-caption">Unwrapping a holiday wish for you...</p>
+      </div>
+
+      <!-- Stage 3: Holiday Greeting Card -->
+      <div class="xmas-card-stage" id="xmasCardStage">
+        <div class="xmas-card-emblem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2a2 2 0 00-2 2v.34A7.002 7.002 0 005 11v4.59l-1.71 1.7A1 1 0 004 19h16a1 1 0 00.71-1.71L19 15.59V11a7.002 7.002 0 00-5-6.66V4a2 2 0 00-2-2zm-2 18a2 2 0 104 0h-4z"/>
+          </svg>
+          <span>Season's Greetings</span>
+        </div>
+        <h2 class="xmas-card-title" id="xmasGiftHeading">Merry Christmas &amp; Happy Holidays!</h2>
+        <p class="xmas-card-message">Warmest wishes from everyone at <strong>Leaders Educational Services &amp; Tours Ltd</strong>. Our offices are currently closed for the Christmas holiday — feel free to explore our website and leave an inquiry anytime, and our team will gladly respond once we resume.</p>
+        <div class="xmas-card-note">&#10052; Offices closed for the festive holiday &bull; Messages welcome anytime</div>
+        <button type="button" class="xmas-card-btn" id="xmasOverlayContinue">Explore Website &rarr;</button>
+      </div>
+    </div>
   </div>
 
   <!-- ========== NAVBAR ========== -->
