@@ -1,0 +1,407 @@
+/* ============================================================
+   LEADERSEDUTOUR — Winter Elegance Christmas Seasonal Theme
+   Toggle via <body class="christmas-theme">
+   ============================================================ */
+
+.christmas-only {
+  display: none;
+}
+
+body.christmas-theme .christmas-only {
+  display: initial;
+}
+
+body.christmas-theme {
+  --xmas-banner-h: 42px;
+  --xmas-crimson: #9E1B2B;
+  --xmas-crimson-bright: #C81E35;
+  --xmas-pine: #0B3B2E;
+  --xmas-pine-deep: #07241D;
+  --xmas-gold: #F5A623;
+  --xmas-gold-light: #FFD166;
+}
+
+body.christmas-theme.xmas-banner-dismissed {
+  --xmas-banner-h: 0px;
+}
+
+body.christmas-theme.xmas-banner-dismissed .xmas-banner {
+  display: none !important;
+}
+
+/* ============================================================
+   TOP HOLIDAY BANNER
+   ============================================================ */
+body.christmas-theme .xmas-banner.christmas-only {
+  display: flex;
+}
+
+.xmas-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  min-height: 42px;
+  z-index: 1001;
+  background: linear-gradient(90deg, #07241D 0%, #8C1626 50%, #07241D 100%);
+  border-bottom: 1px solid rgba(255, 209, 102, 0.35);
+  color: #FFFFFF;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 44px 6px 16px;
+}
+
+.xmas-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  text-align: center;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.xmas-banner-icon {
+  color: var(--xmas-gold-light);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.xmas-banner-text strong {
+  color: var(--xmas-gold-light);
+  font-weight: 700;
+}
+
+.xmas-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(135deg, var(--xmas-gold) 0%, var(--xmas-gold-light) 100%);
+  color: #07241D;
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(245, 166, 35, 0.3);
+  transition: var(--transition);
+}
+
+.xmas-banner-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(255, 209, 102, 0.5);
+}
+
+.xmas-banner-close {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.xmas-banner-close:hover {
+  background: rgba(255, 209, 102, 0.25);
+  border-color: var(--xmas-gold-light);
+  color: var(--xmas-gold-light);
+}
+
+/* ============================================================
+   NAVBAR & HERO OFFSET
+   ============================================================ */
+body.christmas-theme .navbar {
+  top: calc(var(--xmas-banner-h) + 14px);
+}
+
+body.christmas-theme .navbar.scrolled {
+  top: calc(var(--xmas-banner-h) + 8px);
+}
+
+body.christmas-theme .hero-content {
+  padding-top: calc(120px + var(--xmas-banner-h));
+}
+
+body.christmas-theme section[id] {
+  scroll-margin-top: calc(96px + var(--xmas-banner-h));
+}
+
+/* ============================================================
+   NAVBAR FAIRY-LIGHT GARLAND
+   ============================================================ */
+body.christmas-theme .navbar .nav-container {
+  position: relative;
+  border-color: rgba(255, 209, 102, 0.45);
+}
+
+body.christmas-theme .xmas-lights.christmas-only {
+  display: flex;
+}
+
+.xmas-lights {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: -10px;
+  height: 14px;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.xmas-lights::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 209, 102, 0.15) 0%,
+    rgba(255, 209, 102, 0.65) 50%,
+    rgba(255, 209, 102, 0.15) 100%
+  );
+}
+
+.xmas-bulb {
+  position: relative;
+  width: 7px;
+  height: 9px;
+  border-radius: 50% 50% 60% 60%;
+  margin-top: 2px;
+  animation: xmas-twinkle 3.2s ease-in-out infinite;
+}
+
+.xmas-bulb:nth-child(4n+1) {
+  background: #FFD166;
+  box-shadow: 0 0 8px rgba(255, 209, 102, 0.9);
+}
+
+.xmas-bulb:nth-child(4n+2) {
+  background: #EF4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.9);
+}
+
+.xmas-bulb:nth-child(4n+3) {
+  background: #10B981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.9);
+}
+
+.xmas-bulb:nth-child(4n+4) {
+  background: #FFFFFF;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* ============================================================
+   AMBIENT SNOWFALL CANVAS & SNOW TOGGLE BUTTON
+   ============================================================ */
+body.christmas-theme #christmasSnowCanvas.christmas-only {
+  display: block;
+}
+
+#christmasSnowCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 950;
+}
+
+body.christmas-theme .xmas-snow-toggle.christmas-only {
+  display: inline-flex;
+}
+
+.xmas-snow-toggle {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 998;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background: rgba(7, 36, 29, 0.9);
+  color: #FFD166;
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: var(--transition);
+}
+
+.xmas-snow-toggle:hover {
+  transform: translateY(-2px);
+  border-color: var(--xmas-gold-light);
+  box-shadow: 0 10px 28px rgba(245, 166, 35, 0.3);
+}
+
+.xmas-snow-toggle.is-off {
+  opacity: 0.78;
+  color: rgba(255, 255, 255, 0.7);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ============================================================
+   FESTIVE HERO, TRUST BAR, SECTION TAGS, CONTACT & FOOTER
+   ============================================================ */
+body.christmas-theme .hero-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(7, 36, 29, 0.88) 0%,
+    rgba(10, 22, 40, 0.74) 55%,
+    rgba(110, 18, 32, 0.46) 100%
+  );
+}
+
+body.christmas-theme .hero-badge {
+  background: rgba(158, 27, 43, 0.30);
+  border-color: rgba(255, 209, 102, 0.55);
+}
+
+body.christmas-theme .xmas-badge-prefix.christmas-only {
+  display: inline;
+  color: #FFFFFF;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+body.christmas-theme .hero-stats {
+  border-color: rgba(255, 209, 102, 0.30);
+  box-shadow: 0 12px 40px rgba(7, 36, 29, 0.35);
+}
+
+body.christmas-theme .particle {
+  box-shadow: 0 0 8px rgba(255, 209, 102, 0.75);
+}
+
+body.christmas-theme .trust-bar {
+  background: #07241D;
+  border-top: 1px solid rgba(255, 209, 102, 0.22);
+  border-bottom: 1px solid rgba(255, 209, 102, 0.16);
+}
+
+body.christmas-theme .trust-label-box {
+  background: #07241D;
+  box-shadow: 18px 0 20px -4px #07241D;
+}
+
+body.christmas-theme .section-tag {
+  border: 1px solid rgba(158, 27, 43, 0.22);
+}
+
+body.christmas-theme .section-tag::before {
+  content: '\2744';
+  font-size: 0.78rem;
+  color: var(--xmas-crimson);
+}
+
+body.christmas-theme .section-tag.light::before {
+  color: var(--xmas-gold-light);
+}
+
+body.christmas-theme .service-card:hover,
+body.christmas-theme .why-card:hover,
+body.christmas-theme .testimonial-card:hover {
+  border-color: rgba(245, 166, 35, 0.5);
+}
+
+body.christmas-theme .contact {
+  background: linear-gradient(150deg, #07241D 0%, #0A1628 58%, #2A0D15 100%);
+}
+
+body.christmas-theme .footer {
+  background: #051613;
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #0B3B2E, #B91C1C, #F5A623, #B91C1C, #0B3B2E) 1;
+}
+
+body.christmas-theme .xmas-footer-greeting.christmas-only {
+  display: inline-flex;
+}
+
+.xmas-footer-greeting {
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(158, 27, 43, 0.25);
+  border: 1px solid rgba(255, 209, 102, 0.32);
+  color: #FFD166;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* ============================================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================================ */
+@media (max-width: 768px) {
+  body.christmas-theme .navbar {
+    top: calc(var(--xmas-banner-h) + 10px);
+  }
+
+  body.christmas-theme .nav-links.open {
+    top: calc(var(--xmas-banner-h) + 68px);
+  }
+
+  body.christmas-theme .hero-content {
+    padding-top: calc(104px + var(--xmas-banner-h));
+  }
+}
+
+@media (max-width: 640px) {
+  .xmas-banner-extra {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .xmas-snow-label {
+    display: none;
+  }
+
+  .xmas-snow-toggle {
+    padding: 10px 12px;
+    bottom: 20px;
+    left: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb {
+    animation: none;
+    opacity: 0.85;
+  }
+}
